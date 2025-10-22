@@ -1,79 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <title>Terabox Downloader</title>
   <style>
     body {
-      background-color: #111;
-      color: #eee;
-      font-family: Arial, sans-serif;
-      padding: 2em;
+      margin: 0;
+      padding: 0;
+      background-color: #0d1b2a; /* biru gelap */
+      font-family: 'Segoe UI', sans-serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #1b263b;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 600px;
       text-align: center;
     }
 
     h1 {
-      color: #0ff;
+      color: #00f0ff;
+      margin-bottom: 1rem;
     }
 
     input[type="text"] {
-      width: 80%;
-      padding: 0.8em;
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
       border: none;
-      border-radius: 6px;
-      margin-bottom: 1em;
-      background: #222;
+      border-radius: 8px;
+      background-color: #2e3c53;
       color: #fff;
+      font-size: 1rem;
+    }
+
+    input[type="text"]::placeholder {
+      color: #aaa;
     }
 
     button {
-      padding: 0.8em 1.5em;
-      background-color: #0ff;
+      background-color: #00f0ff;
       color: #000;
       border: none;
-      border-radius: 6px;
-      cursor: pointer;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
       font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
     }
 
     button:hover {
-      background-color: #0cc;
+      background-color: #00cfd1;
     }
 
     .result {
-      margin-top: 2em;
-      background: #1a1a1a;
-      padding: 1em;
+      margin-top: 1.5rem;
+      background-color: #2c3e50;
+      padding: 1rem;
       border-radius: 8px;
     }
 
     .error {
-      color: red;
-      margin-top: 1em;
+      color: #ff6b6b;
+      margin-top: 1rem;
     }
 
-    a.download-link {
+    .download-link {
       display: inline-block;
-      margin-top: 1em;
-      background: #0ff;
-      padding: 0.5em 1em;
-      border-radius: 6px;
+      margin-top: 1rem;
+      background-color: #00f0ff;
       color: #000;
-      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
       font-weight: bold;
+      text-decoration: none;
+    }
+
+    .download-link:hover {
+      background-color: #00cfd1;
     }
   </style>
 </head>
 <body>
 
-  <h1>Terabox Downloader</h1>
+  <div class="container">
+    <h1>Terabox Downloader</h1>
 
-  <input type="text" id="urlInput" placeholder="Masukkan URL Terabox..." />
-  <br>
-  <button onclick="download()">Download</button>
+    <input type="text" id="urlInput" placeholder="Masukkan URL Terabox...">
+    <br>
+    <button onclick="download()">Download</button>
 
-  <div id="output" class="result" style="display: none;"></div>
-  <div id="error" class="error"></div>
+    <div id="output" class="result" style="display: none;"></div>
+    <div id="error" class="error"></div>
+  </div>
 
   <script>
     async function download() {
@@ -99,8 +128,8 @@
 
         const data = await res.json();
 
-        if (data.status !== true) {
-          error.innerText = "❌ Gagal mendapatkan link: " + (data.message || "Unknown error");
+        if (!data.status || !data.result) {
+          error.innerText = "❌ Gagal: " + (data.message || "Terjadi kesalahan");
           return;
         }
 
@@ -108,7 +137,7 @@
         output.innerHTML = `
           <p><strong>Nama File:</strong> ${data.result.filename}</p>
           <p><strong>Ukuran:</strong> ${data.result.size}</p>
-          <a href="${data.result.download_url}" target="_blank" class="download-link">⬇️ Download</a>
+          <a href="${data.result.download_url}" target="_blank" class="download-link">⬇️ Download Sekarang</a>
         `;
       } catch (err) {
         error.innerText = "❌ Terjadi kesalahan saat menghubungi API.";
