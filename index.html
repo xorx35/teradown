@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terabox Downloader</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      padding: 2em;
+      text-align: center;
+    }
+
+    h1 {
+      color: #0ff;
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 0.8em;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 1em;
+      background: #222;
+      color: #fff;
+    }
+
+    button {
+      padding: 0.8em 1.5em;
+      background-color: #0ff;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0cc;
+    }
+
+    .result {
+      margin-top: 2em;
+      background: #1a1a1a;
+      padding: 1em;
+      border-radius: 8px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 1em;
+    }
+
+    a.download-link {
+      display: inline-block;
+      margin-top: 1em;
+      background: #0ff;
+      padding: 0.5em 1em;
+      border-radius: 6px;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Terabox Downloader</h1>
+
+  <input type="text" id="urlInput" placeholder="Masukkan URL Terabox..." />
+  <br>
+  <button onclick="download()">Download</button>
+
+  <div id="output" class="result" style="display: none;"></div>
+  <div id="error" class="error"></div>
+
+  <script>
+    async function download() {
+      const url = document.getElementById("urlInput").value.trim();
+      const output = document.getElementById("output");
+      const error = document.getElementById("error");
+      output.style.display = "none";
+      output.innerHTML = "";
+      error.innerText = "";
+
+      if (!url) {
+        error.innerText = "⚠️ URL tidak boleh kosong!";
+        return;
+      }
+
+      try {
+        const res = await fetch("https://api.pitucode.com/terabox-downloader-v3?url=" + encodeURIComponent(url), {
+          method: "GET",
+          headers: {
+            "x-api-key": "7C0dE874bf2"
+          }
+        });
+
+        const data = await res.json();
+
+        if (data.status !== true) {
+          error.innerText = "❌ Gagal mendapatkan link: " + (data.message || "Unknown error");
+          return;
+        }
+
+        output.style.display = "block";
+        output.innerHTML = `
+          <p><strong>Nama File:</strong> ${data.result.filename}</p>
+          <p><strong>Ukuran:</strong> ${data.result.size}</p>
+          <a href="${data.result.download_url}" target="_blank" class="download-link">⬇️ Download</a>
+        `;
+      } catch (err) {
+        error.innerText = "❌ Terjadi kesalahan saat menghubungi API.";
+        console.error(err);
+      }
+    }
+  </script>
+
+</body>
+</html>
